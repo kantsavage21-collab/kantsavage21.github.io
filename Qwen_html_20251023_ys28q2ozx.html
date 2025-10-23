@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>StreamFlix - Free Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+        body { background: #000; color: white; }
+        header { padding: 20px; text-align: center; background: #111; }
+        h1 { color: #e50914; font-size: 2.5rem; margin-bottom: 10px; }
+        .hero { text-align: center; padding: 60px 20px; }
+        .btn { background: #e50914; color: white; border: none; padding: 12px 30px; font-size: 1.1rem; border-radius: 4px; cursor: pointer; margin: 20px 0; }
+        .btn:hover { background: #f40612; }
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .video-card {
+            background: #222;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        .video-card:hover { transform: scale(1.03); }
+        .video-card video {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            background: #333;
+        }
+        .video-card h3 { padding: 10px; font-size: 1rem; }
+        footer { text-align: center; padding: 20px; color: #777; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>StreamFlix</h1>
+        <p>Your favorite shows, movies, and originals — all in one place.</p>
+    </header>
+
+    <div class="hero">
+        <h2>Welcome to StreamFlix</h2>
+        <p>Watch anytime, anywhere. Pause, rewind, or skip — it's your show!</p>
+        <button class="btn" onclick="alert('This is a demo! In a real app, you would sign up here.')">Start Free Trial</button>
+    </div>
+
+    <h2 style="padding: 0 20px 10px; font-size: 1.5rem;">Featured Content</h2>
+    <div class="video-grid">
+        <!-- You can replace these with your own short videos (under 10MB) -->
+        <div class="video-card">
+            <video muted playsinline>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <h3>Big Buck Bunny</h3>
+        </div>
+        <div class="video-card">
+            <video muted playsinline>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">
+            </video>
+            <h3>Elephant's Dream</h3>
+        </div>
+        <div class="video-card">
+            <video muted playsinline>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerBlazes.mp4" type="video/mp4">
+            </video>
+            <h3>For Bigger Blazes</h3>
+        </div>
+        <div class="video-card">
+            <video muted playsinline>
+                <source src="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4" type="video/mp4">
+            </video>
+            <h3>For Bigger Escapes</h3>
+        </div>
+    </div>
+
+    <footer>
+        <p>⚠️ This is a demo website for educational purposes only.</p>
+        <p>Real streaming services require licensing, servers, and legal agreements.</p>
+        <p>© 2024 StreamFlix Demo | Not affiliated with any streaming company</p>
+    </footer>
+
+    <script>
+        // Make videos playable on click (for demo)
+        document.querySelectorAll('video').forEach(video => {
+            video.addEventListener('click', () => {
+                if (video.paused) {
+                    document.querySelectorAll('video').forEach(v => v.pause());
+                    video.play();
+                } else {
+                    video.pause();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
